@@ -52,6 +52,8 @@ jobs:
             }
           done
           test -f public/index.html || { echo "missing public/index.html"; exit 1; }
+          test -f public/404.html || { echo "missing public/404.html"; exit 1; }
+          test -f public/favicon.png || { echo "missing public/favicon.png"; exit 1; }
           echo "OK: page directories in public/; extensionless stubs in static/ for S3 upload"
 
       - name: Configure AWS credentials
@@ -59,7 +61,7 @@ jobs:
         uses: aws-actions/configure-aws-credentials@v4
         with:
           aws-region: us-west-2
-          # Replace ACCOUNT_ID when the OIDC deploy role exists in AWS.
+          # Replace ACCOUNT_ID after ./infra/setup.sh prints the account.
           role-to-assume: arn:aws:iam::ACCOUNT_ID:role/elkridgewater.com_Deployment_Role
           role-duration-seconds: 3600
           role-skip-session-tagging: true
@@ -68,9 +70,10 @@ jobs:
         if: github.event_name != 'pull_request'
         run: hugo deploy --target production --invalidateCDN --maxDeletes -1 --logLevel info
 
-      # Extensionless stubs are excluded from Hugo public/ (file vs directory).
-      # Upload as bare S3 keys after every deploy. Add CloudFront path
-      # invalidation for /services and /contact once a distribution ID exists.
+      # hugo deploy --maxDeletes -1 removes keys that are not in public/.
+      # The extensionless stubs are excluded from that build, so upload them
+      # after every deploy. CloudFront pretty-URL rewrite also serves
+      # /services and /contact from the directory indexes.
       - name: Upload extensionless pretty-URL redirects
         if: github.event_name != 'pull_request'
         run: |
@@ -80,3 +83,15 @@ jobs:
               --content-type 'text/html; charset=utf-8' \
               --cache-control 'max-age=300, must-revalidate'
           done
+
+      - name: Invalidate extensionless paths
+        if: github.event_name != 'pull_request'
+        run: |
+          distribution_id="$(awk -F"'" '/cloudFrontDistributionID/ { print $2; exit }' hugo.toml)"
+          if [ -z "$distribution_id" ] || [ "$distribution_id" = "REPLACE_ME" ]; then
+            echo "cloudFrontDistributionID is still REPLACE_ME; skip path invalidation"
+            exit 0
+          fi
+          aws cloudfront create-invalidation \
+            --distribution-id "$distribution_id" \
+            --paths /services /contact

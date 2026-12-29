@@ -1,6 +1,8 @@
 # elkridgewater.com
 
-Public marketing site for **Elkridge Water**. Built with [Hugo](https://gohugo.io/).
+Public marketing site for **Elk Ridge Water Services**. Built with [Hugo](https://gohugo.io/).
+
+Agent notes: `AGENTS.md`, `history/`, and `gotcha/`.
 
 ## Pages
 
@@ -8,7 +10,7 @@ Public marketing site for **Elkridge Water**. Built with [Hugo](https://gohugo.i
 | --- | --- | --- |
 | `/` | `content/_index.md` | Home |
 | `/services/` | `content/services.md` | Water truck and daylighting |
-| `/contact/` | `content/contact.md` | Contact placeholders |
+| `/contact/` | `content/contact.md` | Contact details from `hugo.toml` |
 
 ## Local development
 
@@ -19,9 +21,23 @@ hugo server
 hugo --gc --minify
 ```
 
-Contact details live in `hugo.toml` under `[params]`. Deploy settings are under `[deployment]` (bucket `elkridgewater.com`).
+Contact details live in `hugo.toml` under `[params]`. Deploy settings are under `[deployment]` (bucket `elkridgewater.com` in `us-west-2`).
 
-**CI deploy placeholders** (see `.github/workflows/hugo-build-deploy-s3.yml`):
+## Deploy
 
-- Replace `ACCOUNT_ID` in the workflow’s `role-to-assume` ARN with your AWS account ID before OIDC deploys work.
-- Set `cloudFrontDistributionID` in `hugo.toml` (currently `REPLACE_ME`) before `hugo deploy --invalidateCDN` can invalidate the CDN. Extensionless redirect stubs (`static/services`, `static/contact`) are uploaded to S3 only until CloudFront is configured.
+A pull request builds the site. A push to `main` builds and deploys through `.github/workflows/hugo-build-deploy-s3.yml`.
+
+One-time hosting setup, on a computer with AWS credentials:
+
+```bash
+./infra/setup.sh
+```
+
+The script uses the existing hosted zone `Z00255081MZG0VX12GNJP` and the existing `us-west-2` bucket. It prints the CloudFront distribution ID and the AWS account ID. Put the distribution ID in `hugo.toml` and the account ID in the deploy workflow, then push to `main`.
+
+## Infrastructure
+
+- Hosted zone: `Z00255081MZG0VX12GNJP`
+- Bucket: `s3://elkridgewater.com` (`us-west-2`)
+- Stack: `infra/site.yaml` in `us-east-1` (CloudFront certificate, distribution, DNS aliases, GitHub OIDC role)
+- Mail records already in the zone stay in place: MX `mail.postale.io` and the SPF TXT record
