@@ -80,7 +80,7 @@ Follow the site that already exists.
 - The bucket stays private. CloudFront reads it through origin access control. Do not turn on S3 website hosting or a public bucket policy.
 - The deploy role trusts only `repo:oharkins/elkridgewater.com:ref:refs/heads/main`. Pull requests build and do not receive AWS credentials.
 - Do not commit AWS keys. GitHub Actions uses OIDC.
-- After `./infra/setup.sh`, replace `REPLACE_ME` in `hugo.toml` and `ACCOUNT_ID` in the workflow. Until those are real, a push to `main` builds and then fails at AWS login.
+- `hugo.toml` uses CloudFront distribution `EI376F4DKH90S`. The workflow assumes `arn:aws:iam::860588163062:role/elkridgewater.com_Deployment_Role`. A push to `main` publishes the site.
 - `maxDeletes = -1` means the bucket should contain this site only.
 
 ## Local commands

@@ -79,7 +79,7 @@ disableKinds = ['taxonomy', 'term', 'rss']
   [[deployment.targets]]
     name = 'production'
     url = 's3://elkridgewater.com?region=us-west-2'
-    cloudFrontDistributionID = 'REPLACE_ME'
+    cloudFrontDistributionID = 'EI376F4DKH90S'
 
   [[deployment.matchers]]
     pattern = '^.+\\.(css|js)$'

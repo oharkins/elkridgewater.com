@@ -61,8 +61,7 @@ jobs:
         uses: aws-actions/configure-aws-credentials@v4
         with:
           aws-region: us-west-2
-          # Replace ACCOUNT_ID after ./infra/setup.sh prints the account.
-          role-to-assume: arn:aws:iam::ACCOUNT_ID:role/elkridgewater.com_Deployment_Role
+          role-to-assume: arn:aws:iam::860588163062:role/elkridgewater.com_Deployment_Role
           role-duration-seconds: 3600
           role-skip-session-tagging: true
 

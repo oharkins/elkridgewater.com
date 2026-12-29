@@ -33,7 +33,7 @@ One-time hosting setup, on a computer with AWS credentials:
 ./infra/setup.sh
 ```
 
-The script uses the existing hosted zone `Z00255081MZG0VX12GNJP` and the existing `us-west-2` bucket. It prints the CloudFront distribution ID and the AWS account ID. Put the distribution ID in `hugo.toml` and the account ID in the deploy workflow, then push to `main`.
+The script uses the existing hosted zone `Z00255081MZG0VX12GNJP` and the existing `us-west-2` bucket. The live distribution ID is `EI376F4DKH90S` in `hugo.toml`, and the deploy workflow assumes the account `860588163062` role. A push to `main` publishes the site.
 
 ## Infrastructure
 
