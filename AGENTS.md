@@ -38,7 +38,7 @@ Pretty URLs use a trailing slash. Hugo writes `public/services/index.html` and `
 2. A push to `main`, or **workflow_dispatch** on `main`, does the same build, then assumes `elkridgewater.com_Deployment_Role` with GitHub OIDC.
 3. `hugo deploy --target production --invalidateCDN --maxDeletes -1` uploads `public/` to `s3://elkridgewater.com` in `us-west-2` and invalidates CloudFront.
 4. The workflow uploads `static/services` and `static/contact` as bare S3 keys. `hugo deploy` would otherwise delete those keys, because they are not in `public/`.
-5. The workflow invalidates `/services` and `/contact` when `hugo.toml` has a real CloudFront distribution ID.
+5. The workflow invalidates `/services` and `/contact` for the CloudFront distribution ID in `hugo.toml`.
 
 `public/` is generated. Do not commit it.
 
@@ -48,7 +48,7 @@ One-time AWS setup is local, not a GitHub Actions job:
 ./infra/setup.sh
 ```
 
-That script uses hosted zone `Z00255081MZG0VX12GNJP`, keeps the existing `us-west-2` bucket, and creates the certificate, CloudFront distribution, DNS aliases, and deploy role from `infra/site.yaml`. After it prints the distribution ID and account ID, put those values in `hugo.toml` and the workflow. The next push to `main` publishes the site.
+That script uses hosted zone `Z00255081MZG0VX12GNJP`, keeps the existing `us-west-2` bucket, and applies the certificate, CloudFront distribution, DNS aliases, and deploy role from `infra/site.yaml`. The distribution ID and account ID are already in `hugo.toml` and the workflow. Running the script again updates the existing stack. A push to `main` publishes the site.
 
 ## Hugo rules
 
