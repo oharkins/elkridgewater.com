@@ -78,7 +78,7 @@ Follow the site that already exists.
 - The bucket name is `elkridgewater.com` and the bucket region is `us-west-2`. `hugo.toml` deploy URL and the workflow region stay on that region.
 - The ACM certificate for CloudFront is requested in `us-east-1`. That is why `infra/setup.sh` deploys the CloudFormation stack in `us-east-1` while the bucket stays in `us-west-2`.
 - The bucket stays private. CloudFront reads it through origin access control. Do not turn on S3 website hosting or a public bucket policy.
-- The deploy role trusts only `repo:oharkins/elkridgewater.com:ref:refs/heads/main`. Pull requests build and do not receive AWS credentials.
+- The deploy role trusts only `repo:oharkins@5509758/elkridgewater.com@1465692926:ref:refs/heads/main`. This repository uses GitHub's immutable OIDC subject. Pull requests build and do not receive AWS credentials.
 - Do not commit AWS keys. GitHub Actions uses OIDC.
 - `hugo.toml` uses CloudFront distribution `EI376F4DKH90S`. The workflow assumes `arn:aws:iam::860588163062:role/elkridgewater.com_Deployment_Role`. A push to `main` publishes the site.
 - `maxDeletes = -1` means the bucket should contain this site only.

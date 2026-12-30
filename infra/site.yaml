@@ -126,7 +126,9 @@ Resources:
               StringEquals:
                 token.actions.githubusercontent.com:aud: sts.amazonaws.com
               StringLike:
-                token.actions.githubusercontent.com:sub: repo:oharkins/elkridgewater.com:ref:refs/heads/main
+                # This repository was created after 2026-07-15, so GitHub sends
+                # the immutable subject with owner and repository IDs.
+                token.actions.githubusercontent.com:sub: repo:oharkins@5509758/elkridgewater.com@1465692926:ref:refs/heads/main
       Policies:
         - PolicyName: publish-site
           PolicyDocument:
