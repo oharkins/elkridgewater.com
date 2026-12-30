@@ -26,6 +26,10 @@ Rent our daylighting trailer alone, or include an operator for vacuum excavation
 
 ![Ring-O-Matic daylighting vacuum excavation trailer](/images/equipment/daylighting-trailer.jpg)
 
+![Daylighting trailer on a job with the boom extended and an operator at the vacuum hose](/images/equipment/daylighting-trailer-boom.jpg)
+
+![Operator running the vacuum hose along a trench with the daylighting trailer behind](/images/equipment/daylighting-trailer-trench.jpg)
+
 ## What these trucks will not haul
 
 These loads are **non-potable** work water only. Household cisterns, drinking tanks, and anything that must be potable are outside what we haul on the water truck.
