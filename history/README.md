@@ -9,3 +9,4 @@ Dated notes for this repository. Newest work is listed last in each file’s own
 | 2026-11-25 | [Fire and water copy](2026-11-25-fire-and-water-copy.md) |
 | 2026-12-29 | [Hosting setup](2026-12-29-hosting.md) |
 | 2026-12-29 | [Deploy IDs](2026-12-29-deploy-ids.md) |
+| 2026-12-29 | [OIDC subject](2026-12-29-oidc-subject.md) |
