@@ -27,7 +27,7 @@ Contact details live in `hugo.toml` under `[params]`. Deploy settings are under 
 
 A pull request builds the site. A push to `main` builds and deploys through `.github/workflows/hugo-build-deploy-s3.yml`.
 
-One-time hosting setup, on a computer with AWS credentials:
+Hosting setup, on a computer with AWS credentials. Running it again updates the existing stack:
 
 ```bash
 ./infra/setup.sh

@@ -87,9 +87,9 @@ jobs:
         if: github.event_name != 'pull_request'
         run: |
           distribution_id="$(awk -F"'" '/cloudFrontDistributionID/ { print $2; exit }' hugo.toml)"
-          if [ -z "$distribution_id" ] || [ "$distribution_id" = "REPLACE_ME" ]; then
-            echo "cloudFrontDistributionID is still REPLACE_ME; skip path invalidation"
-            exit 0
+          if [ -z "$distribution_id" ]; then
+            echo "cloudFrontDistributionID is missing from hugo.toml"
+            exit 1
           fi
           aws cloudfront create-invalidation \
             --distribution-id "$distribution_id" \

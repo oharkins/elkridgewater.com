@@ -115,5 +115,5 @@ EOF
 echo "Account: ${account_id}"
 echo "Distribution: ${distribution_id}"
 echo "Deploy role: $(output DeploymentRoleArn)"
-echo "Put the distribution ID in hugo.toml and the account ID in the deploy workflow."
+echo "hugo.toml and the deploy workflow already use these values."
 echo "Leave the MX and TXT records in hosted zone ${ZONE_ID} unchanged."
